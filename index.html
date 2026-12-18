@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Checker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+	::selection {
+		color:white;
+		background:#9333EA;
+	}
+	input:focus{
+		background:#F2E5F3;
+		color:black;
+	}
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-100 to-blue-100 p-4">
+
+  <div class="w-full max-w-md bg-white p-8 rounded-3xl shadow-xl">
+
+    <div class="text-center mb-6">
+      <div class="text-5xl text-purple-600 mb-3">
+        <i class="ri-shield-keyhole-line"></i>
+      </div>
+      <h1 class="text-2xl font-bold text-slate-800">Password Checker</h1>
+      <p class="text-slate-500 text-sm mt-2">Check your password requirements</p>
+    </div>
+
+    <label class="block text-sm font-semibold text-slate-700 mb-2">
+      Enter Password
+    </label>
+
+    <input type="password" id="password" maxlength="20"
+      placeholder="Enter your password"
+      class="w-full border border-slate-200 rounded-xl p-3 outline-none focus:border-purple-500">
+
+    <p id="count" class="text-right text-xs text-slate-400 mt-2">0 / 20</p>
+
+    <button onclick="checkPassword()"
+      class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded-xl mt-4">
+      Check Password
+    </button>
+
+    <div class="mt-6">
+      <h2 class="font-semibold text-slate-800 mb-4">Password Requirements</h2>
+
+      <p id="rule1" class="text-slate-500 text-sm mb-3">
+        <i class="ri-checkbox-circle-line mr-2"></i>8 to 20 characters
+      </p>
+
+      <p id="rule2" class="text-slate-500 text-sm mb-3">
+        <i class="ri-checkbox-circle-line mr-2"></i>At least one uppercase letter
+      </p>
+
+      <p id="rule3" class="text-slate-500 text-sm mb-3">
+        <i class="ri-checkbox-circle-line mr-2"></i>At least one number
+      </p>
+
+      <p id="rule4" class="text-slate-500 text-sm mb-3">
+        <i class="ri-checkbox-circle-line mr-2"></i>One special character Ex:-(!@#$%^&*)
+      </p>
+
+      <p id="rule5" class="text-slate-500 text-sm">
+        <i class="ri-checkbox-circle-line mr-2"></i>Only allowed characters
+      </p>
+    </div>
+
+    <div id="message" class="hidden"></div>
+
+  </div>
+
+  <script>
+    
+		
+		function checkRule(id, condition, style) {
+			if (condition) {
+				document.getElementById(id).className = style;
+			} else {
+				document.getElementById(id).className = "text-slate-500 text-sm mb-3";
+			}
+		}
+		
+		function checkPassword() {
+		
+			let password = document.getElementById("password").value;
+		
+			document.getElementById("count").innerHTML = password.length + " / 20";
+		
+			checkRule("rule1", password.length >= 8 && password.length <= 20, "text-emerald-600 text-sm mb-3");
+			
+			checkRule("rule2", password.search(/[A-Z]/) >= 0, "text-emerald-600 text-sm mb-3");
+		
+			checkRule("rule3", password.search(/[0-9]/) >= 0, "text-emerald-600 text-sm mb-3");
+		
+			checkRule("rule4", password.search(/[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]/) >= 0, "text-emerald-600 text-sm mb-3");
+		
+			checkRule("rule5", password.search(/[^a-zA-Z0-9!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]/) == -1, "text-emerald-600 text-sm");
+		
+			if (password.length == 0) {
+				document.getElementById("message").className = "hidden";
+				document.getElementById("message").innerHTML = "";
+			}
+			else if (password.length >= 8 && password.length <= 20 && password.search(/[A-Z]/) >= 0 && password.search(/[0-9]/) >= 0 && password.search(/[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]/) >= 0 && password.search(/[^a-zA-Z0-9!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]/) == -1) {
+				document.getElementById("message").className = "mt-5 p-3 rounded-xl text-center text-sm bg-emerald-50 text-emerald-600 font-semibold";
+				document.getElementById("message").innerHTML = "Your password is valid!";
+			}
+			else {
+				document.getElementById("message").className = "mt-5 p-3 rounded-xl text-center text-sm bg-rose-50 text-rose-600 font-semibold";
+				document.getElementById("message").innerHTML = "Your password does not meet all requirements.";
+			}
+		}
+
+
+  </script>
+
+</body>
+</html>
